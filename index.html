@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Visual Harmony | Premium Image Gallery</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <header class="navbar">
+        <div class="logo">Visual<span>Harmony</span></div>
+        <nav class="nav-links">
+            <a href="#" class="active">Home</a>
+            <a href="#categories">Categories</a>
+            <a href="#gallery">Gallery</a>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <h1>Where Every Image Tells a Story</h1>
+            <p>Explore a premium collection of fine-art photography captured across the globe.</p>
+            <a href="#gallery" class="btn-primary">Explore Gallery</a>
+        </div>
+    </section>
+
+    <div class="upload-control-bar" id="upload-bar">
+        <button class="btn-upload-toggle" id="toggle-upload-btn">
+            <i class="fa-solid fa-circle-plus"></i> Add New Masterpiece
+        </button>
+        
+        <form id="upload-form" class="upload-form hidden">
+            <div class="form-group">
+                <input type="text" id="img-title" placeholder="Image Title (e.g., Golden Hour)" required>
+            </div>
+            <div class="form-group">
+                <select id="img-category" required>
+                    <option value="" disabled selected>Select Category</option>
+                    <option value="nature">Nature</option>
+                    <option value="city">City</option>
+                    <option value="wildlife">Wildlife</option>
+                    <option value="travel">Travel</option>
+                    <option value="architecture">Architecture</option>
+                </select>
+            </div>
+            <div class="form-group file-url-group">
+                <input type="url" id="img-url" placeholder="Paste Image URL...">
+                <span class="or-separator">or</span>
+                <label for="img-file" class="file-label">
+                    <i class="fa-solid fa-cloud-arrow-up"></i> Choose File
+                </label>
+                <input type="file" id="img-file" accept="image/*">
+            </div>
+            <button type="submit" class="btn-submit">Publish to Gallery</button>
+        </form>
+    </div>
+
+    <section id="categories" class="categories-section">
+        <h2 class="section-title">Curated Categories</h2>
+        <div class="category-cards">
+            <div class="cat-card" onclick="setFilter('nature')">
+                <i class="fa-solid fa-tree"></i>
+                <h3>Nature</h3>
+            </div>
+            <div class="cat-card" onclick="setFilter('city')">
+                <i class="fa-solid fa-city"></i>
+                <h3>City</h3>
+            </div>
+            <div class="cat-card" onclick="setFilter('wildlife')">
+                <i class="fa-solid fa-paw"></i>
+                <h3>Wildlife</h3>
+            </div>
+            <div class="cat-card" onclick="setFilter('travel')">
+                <i class="fa-solid fa-compass"></i>
+                <h3>Travel</h3>
+            </div>
+            <div class="cat-card" onclick="setFilter('architecture')">
+                <i class="fa-solid fa-building"></i>
+                <h3>Architecture</h3>
+            </div>
+        </div>
+    </section>
+
+    <section id="gallery" class="gallery-section">
+        <h2 class="section-title">The Collection</h2>
+        
+        <div class="filter-controls">
+            <button class="filter-btn active" data-filter="all">All Masterpieces</button>
+            <button class="filter-btn" data-filter="nature">Nature</button>
+            <button class="filter-btn" data-filter="city">City</button>
+            <button class="filter-btn" data-filter="wildlife">Wildlife</button>
+            <button class="filter-btn" data-filter="travel">Travel</button>
+            <button class="filter-btn" data-filter="architecture">Architecture</button>
+        </div>
+
+        <div class="gallery-grid" id="gallery-grid">
+            <div class="gallery-item nature">
+                <img src="https://picsum.photos/id/1015/800/600" alt="Serene Alpine Lake Landscape">
+                <div class="item-overlay">
+                    <h4>Alpine Serenity</h4>
+                    <span class="item-cat">Nature</span>
+                </div>
+            </div>
+            <div class="gallery-item city">
+                <img src="https://picsum.photos/id/1012/600/800" alt="Neon Lit City Streets at Night">
+                <div class="item-overlay">
+                    <h4>Midnight Pulse</h4>
+                    <span class="item-cat">City</span>
+                </div>
+            </div>
+            <div class="gallery-item wildlife">
+                <img src="https://picsum.photos/id/1024/800/800" alt="Majestic Eagle in Flight">
+                <div class="item-overlay">
+                    <h4>Apex Flight</h4>
+                    <span class="item-cat">Wildlife</span>
+                </div>
+            </div>
+            <div class="gallery-item travel">
+                <img src="https://picsum.photos/id/1036/800/500" alt="Scenic Open Highway Route">
+                <div class="item-overlay">
+                    <h4>The Open Road</h4>
+                    <span class="item-cat">Travel</span>
+                </div>
+            </div>
+            <div class="gallery-item architecture">
+                <img src="https://picsum.photos/id/1048/600/800" alt="Minimalist Geometric Building Facade">
+                <div class="item-overlay">
+                    <h4>Geometric Heights</h4>
+                    <span class="item-cat">Architecture</span>
+                </div>
+            </div>
+            <div class="gallery-item nature">
+                <img src="https://picsum.photos/id/1043/800/700" alt="Misty Forest Morning Sun Rays">
+                <div class="item-overlay">
+                    <h4>Misty Dawn</h4>
+                    <span class="item-cat">Nature</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div id="lightbox" class="lightbox">
+        <span class="lightbox-close">&times;</span>
+        <button class="lightbox-nav prev-btn" aria-label="Previous image">&#10094;</button>
+        <div class="lightbox-content">
+            <img id="lightbox-img" src="" alt="Lightbox View">
+            <div id="lightbox-caption" class="lightbox-caption"></div>
+        </div>
+        <button class="lightbox-nav next-btn" aria-label="Next image">&#10095;</button>
+    </div>
+
+    <footer class="footer">
+        <p>&copy; 2026 Visual Harmony. Designed for elite portfolios.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
